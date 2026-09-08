@@ -79,7 +79,8 @@ textarea {
 }
 
 #register-view > div {
-  width: fit-content;
+  width: 6ch;
+  overflow-x: auto;
   margin-inline: 0.5em;
   margin-block: 0.25em;
   text-align: right;
