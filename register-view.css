@@ -1,0 +1,14 @@
+#register-view {
+  --entry-width: 6ch;
+  display: flex;
+  flex-wrap: wrap;
+  max-height: 25vh;
+  overflow-y: auto;
+}
+
+#register-view > div {
+  width: var(--entry-width);
+  margin-inline: 0.5em;
+  margin-block: 0.25em;
+  text-align: right;
+}

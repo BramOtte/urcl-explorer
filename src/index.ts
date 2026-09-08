@@ -23,6 +23,7 @@ import { BufferView } from "./buffer_view/buffer_view.js";
 import { urcl2c } from "./emulator/urcl2c.js";
 import { Run_Type } from "./emulator/wasm/urcl2wasm.js";
 import { Break, break_flag } from "./emulator/breaks.js";
+import { Opcodes_operants, Operant_Operation } from "./emulator/instructions.js";
 
 let url = location.origin == null || location.origin == "null" ? new URL(location.href) : new URL(location.href, location.origin);
 
@@ -594,7 +595,19 @@ try {
     if (source_input instanceof Editor_Window) {
     source_input.render_lines();
     }
+
+    let min_width = 1 + Math.ceil(Math.log10(2 ** emulator._bits));
+    for (let pc = 0; pc < program.opcodes.length; ++pc) {
+        if (Opcodes_operants[program.opcodes[pc]][0]?.[0] != Operant_Operation.SET) {
+            continue;
+        }
+        min_width = Math.max(min_width, debug_info.operant_strings[pc][0].length);
+    }
+    register_view.style.setProperty("--entry-width", `${min_width}ch`); 
+
+
     update_views();
+
     return true;
 } catch (e){
     output_element.innerText += (e as Error).message;
