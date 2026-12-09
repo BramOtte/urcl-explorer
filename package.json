@@ -7,32 +7,26 @@
   "scripts": {
     "start": "node js/node/urcx-bot.js",
     "bundle": "esbuild src/index.ts --bundle --outdir=js --format=esm --sourcemap --loader:.vert=text --loader:.frag=text",
-    "test-c": "bun run src/node/urcx-c.ts js/test.urcl > js/test.c && gcc js/test.c -g -o js/test && ./js/test",
+    "bundle-c": "esbuild --platform=node src/node/urcx-c.ts --bundle --outdir=js --format=esm",
+    "test-c": "npm run bundle-c && node js/urcx-c.js js/test.urcl > js/test.c && gcc js/test.c -g -o js/test && ./js/test",
     "bundle-node": "esbuild --platform=node src/node/urcx-emu.ts --bundle --outdir=js --format=esm --sourcemap --loader:.vert=text --loader:.frag=text"
   },
   "devDependencies": {
-    "@types/gifencoder": "^2.0.1",
     "@types/node": "22.9.0"
   },
-  "dependencies": {
-    "canvas": "^2.11.2",
-    "discord.js": "14.16.3",
-    "esbuild": "0.24.0",
-    "gifencoder": "^2.0.1",
-    "node-fetch": "3.3.2"
-  },
+  "dependencies": {},
   "description": "An IDE for URCL",
   "directories": {
     "example": "examples"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/BramOtte/urcl-explorer.git"
+    "url": "git+ssh://git@codeberg.org/bramotte/urcl-explorer.git"
   },
   "keywords": [],
   "author": "",
   "bugs": {
-    "url": "https://github.com/BramOtte/urcl-explorer/issues"
+    "url": "https://codeberg.org/bramotte/urcl-explorer/issues"
   },
-  "homepage": "https://github.com/BramOtte/urcl-explorer#readme"
+  "homepage": "https://codeberg.org/bramotte/urcl-explorer"
 }
