@@ -90,7 +90,7 @@ const curcl_inst: {[K in Opcode]: (s: Context) => string} = {
             case IO_Port.NUMB: return `printf("%${s.fint}", ${s.b});`;
         }
         console.error("unsupported output port", s.a)
-        return `printf("unsupported port ${s.a}")`;
+        return `printf("unsupported port ${s.a}");`;
     },
     [Opcode.IN]: s => {
         switch (parseInt(s.a)) {
