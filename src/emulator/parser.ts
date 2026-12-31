@@ -556,6 +556,11 @@ function parse_operant(
             if (!Number.isInteger(value)){
                 errors.push(warn(line_nr, `Invalid register ${operant}`)); return undefined;
             }
+
+            if (value > register_count){
+                errors.push(warn(line_nr, `Invalid register ${operant}`)); return undefined;
+            }
+            
             return [Operant_Type.Reg, value + register_count-1];
         }
         case 'M': case 'm': case '#': {
