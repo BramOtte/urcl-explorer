@@ -103,7 +103,7 @@ export class Emulator implements Instruction_Ctx, Device_Host, URCL_Memory {
 
         Object.assign(this, create_urcl_memory(program));
 
-        this.register_names = Array.from({length: register_file_length}, (_, i) => i >= register_count ? `R${i-register_count}` : Register[i]);
+        this.register_names = Array.from({length: register_file_length}, (_, i) => i >= register_count ? `R${i+1-register_count}` : Register[i]);
 
         for (let i = 0; i < static_data.length; i++){
             this.memory[i] = static_data[i];
