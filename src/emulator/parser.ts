@@ -251,11 +251,18 @@ export function parse(source: string, options: Parse_Options = {}): Parser_outpu
                 }
                 switch (target[0]){
                     case 'r': case 'R': case '$': {
-                        const n = try_parse_int(target.slice(1));
-                        if (n === undefined){
+                        const value = try_parse_int(target.slice(1));
+                        if (value === undefined){
                             out.errors.push(warn(line_nr, `${target} is not a valid register`));
                             continue;
                         }
+
+                        const minreg = Number(out.constants.MINREG);
+                        if (value > minreg) {
+                            out.errors.push(warn(line_nr, `Invalid register R${value} exceeds MINREG ${minreg}`));
+                            continue;
+                        }
+
                         out.register_breaks[my_parse_int(target.slice(1)) + register_count - 1] = flags;
                     } break;
                     case 'm': case 'M': case '#': {
@@ -556,6 +563,12 @@ function parse_operant(
             if (!Number.isInteger(value)){
                 errors.push(warn(line_nr, `Invalid register ${operant}`)); return undefined;
             }
+
+            const minreg = Number(out.constants.MINREG);
+            if (value > minreg) {
+                errors.push(warn(line_nr, `Invalid register ${operant} exceeds MINREG ${minreg}`)); return undefined;
+            }
+
             return [Operant_Type.Reg, value + register_count-1];
         }
         case 'M': case 'm': case '#': {
