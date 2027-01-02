@@ -263,7 +263,7 @@ export function parse(source: string, options: Parse_Options = {}): Parser_outpu
                             continue;
                         }
 
-                        out.register_breaks[my_parse_int(target.slice(1)) + register_count - 1] = flags;
+                        out.register_breaks[value + register_count - 1] = flags;
                     } break;
                     case 'm': case 'M': case '#': {
                         const [base_str, add_str] = target.slice(1).split("+");
